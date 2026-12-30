@@ -1,3 +1,4 @@
+//my first cpp code as i start it from scratch.. 30/12/2026 23:35 IST
 #include<iostream>
 using namespace std;
 
