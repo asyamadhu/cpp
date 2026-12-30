@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "cppbuild",
+      "label": "build",
+      "command": "/usr/bin/g++",
+      "args": ["-g", "-std=c++17", "-Wall", "${file}", "-o", "${fileDirname}/${fileBasenameNoExtension}"],
+      "problemMatcher": ["$gcc"],
+      "group": "build"
+    },
+    {
+      "type": "shell",
+      "label": "run",
+      "command": "\"${fileDirname}/${fileBasenameNoExtension}\" < input.txt",
+      "options": { "cwd": "${fileDirname}" },
+      "dependsOn": "build",
+      "presentation": { "echo": false, "clear": true, "showReuseMessage": false },
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    }
+  ]
+}

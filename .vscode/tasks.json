@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "run",
+      "type": "shell",
+      "command": "(git add -A && git commit -qm \"run: ${relativeFile}\") >/dev/null 2>&1; touch input.txt && g++ -std=c++20 -O2 -Wall -Wextra -I/usr/include/eigen3 \"${file}\" -o \"${fileDirname}/${fileBasenameNoExtension}\" && \"${fileDirname}/${fileBasenameNoExtension}\" < input.txt",
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "presentation": {
+        "echo": false,
+        "clear": true,
+        "focus": false,
+        "showReuseMessage": false
+      },
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "build-debug",
+      "type": "shell",
+      "command": "g++ -std=c++20 -g -Wall -I/usr/include/eigen3 \"${file}\" -o \"${fileDirname}/${fileBasenameNoExtension}\"",
+      "problemMatcher": [
+        "$gcc"
+      ]
+    }
+  ]
+}
